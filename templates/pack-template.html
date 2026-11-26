@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[Client] baseline pack</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  beprepared pack template. Copy this file into the client folder
+  (for example clients/<client>/baseline-pack/), rename it,
+  replace every [bracket], delete sections that don't apply, and render with
+  bash ~/.claude/skills/beprepared/scripts/render.sh <file>.html
+  Light document colours. Montserrat everywhere.
+  Do not add forced page breaks inside Part 1 or between lessons: they leave
+  half-empty pages. Only Part 2, the glossary, the check and the answers start new pages.
+-->
+<style>
+@page{size:A4;margin:15mm 15mm 16mm}
+:root{--ink:#151F1A;--band:#0E1612;--teal:#2BA890;--tealt:#E6F7F3;--gold:#B8942A;--goldt:#FBF5E3;--grey:#5A6560;--rule:#D5DDD9;--red:#A8443A}
+*{box-sizing:border-box}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.5;margin:0;background:#fff}
+h1{font-size:26pt;font-weight:800;line-height:1.1;margin:0 0 8pt}
+h2{font-size:14pt;font-weight:800;margin:16pt 0 6pt;padding:5pt 9pt;background:var(--tealt);border-left:5px solid var(--teal);break-after:avoid}
+h3{font-size:11pt;font-weight:700;margin:12pt 0 4pt;break-after:avoid}
+p{margin:4pt 0}
+ul,ol{margin:3pt 0 6pt;padding-left:16pt}
+li{margin:2pt 0}
+li,p,tr{break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:6pt 0 8pt;font-size:9pt}
+th{text-align:left;font-weight:700;border-bottom:1.5px solid var(--ink);padding:4pt 6pt;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:4pt 6pt;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+.page{break-before:page}
+.cover{background:var(--band);color:#fff;padding:26mm 14mm 18mm;margin:0 0 14pt;border-radius:6px}
+.eyebrow{font-size:7.5pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.cover .eyebrow{color:#3ECFB2}
+.cover p{color:#DCE6E1;font-size:11pt;max-width:150mm}
+.cover .meta{font-size:8.5pt;color:#9FB0A8;margin-top:14pt}
+.box{border-radius:5px;padding:7pt 10pt;margin:8pt 0;break-inside:avoid}
+.key{background:var(--tealt);border-left:4px solid var(--teal)}
+.warn{background:var(--goldt);border-left:4px solid var(--gold)}
+.box h3{margin-top:0}
+.goal{font-size:11pt;font-weight:700}
+.lesson-head{display:flex;gap:10pt;align-items:baseline;margin:16pt 0 2pt;break-after:avoid;page-break-after:avoid}
+.lesson-num{font-size:24pt;font-weight:800;color:var(--teal);line-height:1}
+.lesson-title{font-size:14pt;font-weight:800}
+.able{font-size:9pt;color:var(--grey);font-weight:600;margin:0 0 6pt;break-after:avoid;page-break-after:avoid}
+.listen{background:#F4F6F5;border-radius:5px;padding:6pt 10pt;margin:6pt 0;break-inside:avoid}
+.listen b{color:var(--teal)}
+figure{margin:8pt 0;break-inside:avoid}
+figcaption{font-size:8pt;color:var(--grey);margin-top:2pt}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:Montserrat,Arial,sans-serif}
+.small{font-size:8.5pt;color:var(--grey)}
+.tag{display:inline-block;font-size:7.5pt;font-weight:700;padding:1pt 6pt;border-radius:999px;background:var(--goldt);color:#7A611B}
+.st-done{color:var(--teal);font-weight:700}
+.st-open{color:var(--grey);font-weight:700}
+.st-blocked{color:var(--red);font-weight:700}
+.q li{margin:4pt 0}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">Internal · [Client] · [DD Month YYYY]</div>
+  <h1>[Client] baseline pack</h1>
+  <p>For [reader]. What we are doing for [Client], why we are doing it this way, and how the work runs, explained from the basics up.</p>
+  <p class="meta">Prepared by [the client's working session] for [the account lead] to check first. Holds call notes covered by our NDA with [Client], so it stays on our machines and in our own mail. Never send it to [Client] or paste it into an AI tool.</p>
+</div>
+
+<div class="box key">
+  <h3>How to use this pack</h3>
+  <ol>
+    <li>Read Part 1, the briefing: the job, the goal and checklist, the people, how we got here and our strategy. About [15] minutes.</li>
+    <li>Work through Part 2, the learning model: [six] short lessons, each with a picture, a worked example and what to listen for on calls.</li>
+    <li>Try the 12 questions at the end before you look at the answers.</li>
+  </ol>
+  <p class="small">Any number marked SYNTHETIC is made up to show the method. None of it is [Client]'s data.</p>
+</div>
+
+<h2>1. The short version</h2>
+<ul>
+  <li><b>Who:</b> [company, what they do, where, size (public sources)].</li>
+  <li><b>What we offered:</b> [the offer in writing, with the date].</li>
+  <li><b>The job:</b> [one or two sentences].</li>
+  <li><b>The finish:</b> [what they get at the end, and when they decide].</li>
+  <li><b>Today:</b> [where it stands, checked today against the mail thread and the task tracker].</li>
+</ul>
+
+<h2>2. Final goal and checklist</h2>
+<div class="box key">
+  <p class="goal">[The final goal in one sentence: what fully working means, how it is measured, who signs it, by when or after what trigger.]</p>
+  <p class="small">Approved by [the account lead] on [date]. Mode [A, work checklist | B, path to the work checklist]. [x] of [y] items done. Live copy: the workboard note, section "Final goal and checklist", and task tracker card [card id].</p>
+</div>
+<p><b>Next three items:</b></p>
+<ol>
+  <li>[Achievable], owner [name], due [date or trigger].</li>
+  <li>[Achievable], owner [name], due [date or trigger].</li>
+  <li>[Achievable], owner [name], due [date or trigger].</li>
+</ol>
+<p>The full checklist is in section 12.</p>
+<h3>What we have done so far</h3>
+<table>
+  <tr><th style="width:12%">When</th><th>What we did</th><th style="width:26%">Where it is</th></tr>
+  <tr><td>[date]</td><td>[An output of ours: offer, spec, research pack, call sheet, ruling, pack]</td><td>[folder, mail thread, task tracker]</td></tr>
+</table>
+
+<h2>3. Who's who</h2>
+<table>
+  <tr><th style="width:24%">Person</th><th style="width:30%">Role</th><th>What they mean for this job</th></tr>
+  <tr><td><b>[Name]</b></td><td>[Role]</td><td>[Decision maker, signs X, owns Y]</td></tr>
+  <tr><td><i>Not named yet</i></td><td>[Role]</td><td>[Why we need them]</td></tr>
+  <tr><td><b>[Account lead]</b></td><td>[Our company], account lead</td><td>[Their role on this account, in their words where they gave them]</td></tr>
+  <tr><td><b>[Teammate]</b></td><td>[Our company], [role]</td><td>[Their role]</td></tr>
+  <tr><td><b>[Working session]</b></td><td>Claude Code session</td><td>Research, drafts and records. Never contacts [Client].</td></tr>
+</table>
+
+<h2>4. How we got here</h2>
+<table>
+  <tr><th style="width:18%">Date</th><th>What happened</th></tr>
+  <tr><td>[D Mon]</td><td>[Event, with who and what was sent or agreed]</td></tr>
+</table>
+<div class="box warn"><b>What the timeline tells us.</b> [The one lesson from the history that shapes how we work this account.]</div>
+
+<h2>5. What [Client] runs today</h2>
+<figure>
+<!-- Systems diagram pattern: grey boxes for their systems, the black box for the core system, the teal box for where our work sits, the gold box for us. Keep every label inside its box: check the render. -->
+<svg viewBox="0 0 700 150" role="img" aria-label="[Client] systems">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5A6560"/></marker></defs>
+  <rect x="5" y="20" width="180" height="56" rx="6" fill="#F4F6F5" stroke="#D5DDD9"/>
+  <text x="95" y="44" font-size="11" font-weight="700" text-anchor="middle" fill="#151F1A">[System A]</text>
+  <text x="95" y="61" font-size="9" text-anchor="middle" fill="#151F1A">[what it does]</text>
+  <line x1="185" y1="48" x2="250" y2="48" stroke="#5A6560" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="255" y="14" width="190" height="68" rx="6" fill="#0E1612"/>
+  <text x="350" y="42" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">[Core system]</text>
+  <text x="350" y="60" font-size="9" text-anchor="middle" fill="#DCE6E1">[what lives there]</text>
+  <line x1="445" y1="48" x2="510" y2="48" stroke="#5A6560" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="515" y="20" width="180" height="56" rx="6" fill="#E6F7F3" stroke="#2BA890" stroke-width="1.5"/>
+  <text x="605" y="44" font-size="11" font-weight="700" text-anchor="middle" fill="#151F1A">[Where our work sits]</text>
+  <text x="605" y="61" font-size="9" text-anchor="middle" fill="#151F1A">[read-only, in their cloud]</text>
+  <rect x="515" y="96" width="180" height="44" rx="6" fill="#FBF5E3" stroke="#B8942A"/>
+  <text x="605" y="115" font-size="10" font-weight="700" text-anchor="middle" fill="#151F1A">Our team: [who has access]</text>
+  <text x="605" y="130" font-size="8.5" text-anchor="middle" fill="#151F1A">[how access is controlled]</text>
+  <line x1="605" y1="76" x2="605" y2="92" stroke="#5A6560" stroke-width="1.5" marker-end="url(#ar)"/>
+</svg>
+<figcaption>[What the diagram shows and where it comes from.]</figcaption>
+</figure>
+<ul>
+  <li><b>[System]</b> [what it is and how it links, in plain words].</li>
+</ul>
+
+<h2>6. What they have told us</h2>
+<ul>
+  <li><b>[Name]:</b> "[exact words]"</li>
+</ul>
+<p class="small">These lines come from machine-made call transcripts, so the wording may be slightly off. Use them to understand [Client]. Never quote them back to [Client] to score a point.</p>
+
+<h2 class="page">7. The [departments or areas] we start with</h2>
+<p>[Who picked them and when. Why this order.]</p>
+<figure>[Flow diagram: one unit of work (one order, one invoice) as chevrons, coloured by the department that owns each step, with a bracket naming each department and its call.]<figcaption>[One line on what the diagram shows.]</figcaption></figure>
+<h3>[Department 1] (call 1)</h3>
+<p><b>What it does.</b> [Plain words, from the basics.]</p>
+<p><b>Who we meet.</b> [Name, title, and what the title tells us. Mark inferences.]</p>
+<p><b>How one [order] runs.</b> [Where each step is recorded is to confirm with them.]</p>
+<table>
+  <tr><th style="width:15%">Step</th><th>What happens</th><th style="width:27%">Where it is recorded</th></tr>
+  <tr><td>[Step]</td><td>[What happens]</td><td>[System or file, to confirm]</td></tr>
+</table>
+<p><b>Where value leaks.</b> [Table or list: each leak in plain words.]</p>
+<p><b>What we will do in the two weeks.</b> [Scope: one company, one site, one item, one decision.]</p>
+<p><b>What we can tell them at the readout.</b> [Two or three answers, always including no change and why.]</p>
+<div class="listen"><b>On call 1, listen for</b> [the things to leave the call with].</div>
+<h3>[Department 2] (call 2)</h3>
+<p>[Same blocks as department 1.]</p>
+<div class="box key"><p style="margin:0"><b>How the two fit together.</b> [Who decides, who pays or checks, and where the same unit of work shows up on both sides.]</p></div>
+
+<h2>8. Our strategy</h2>
+<p>We work this account by [number] principles.</p>
+<h3>1. [Principle as a plain rule]</h3>
+<p>[Why, from what they said or what went wrong before. What we do because of it.]</p>
+
+<h2>9. What we will probably recommend</h2>
+<p class="small">These are working candidates, not promises. The scoping decides.</p>
+<table>
+  <tr><th style="width:18%">Area</th><th>Lead idea</th><th style="width:34%">Fallback</th></tr>
+  <tr><td><b>[Area]</b></td><td>[What the AI agent or tool does, what it never does]</td><td>[Fallback]</td></tr>
+</table>
+
+<h2>10. How we get paid</h2>
+<ul>
+  <li>[What is free or included, as offered in writing on (date).]</li>
+  <li>[Quote shape.] [The account lead] sets the figures. No figure goes to [Client] until they write it.</li>
+  <li>A lawyer checks large deals before signing (we use USD 10,000 as the line).</li>
+  <li>No build work starts until the deposit has cleared.</li>
+</ul>
+
+<h2>11. The plan</h2>
+<figure>
+<!-- Chevron pattern: grey for steps before the clock starts, teal outline for the working days, black for the finish. Add or remove <g> steps and move the x values by 87. -->
+<svg viewBox="0 0 700 70" role="img" aria-label="The plan">
+  <g><path d="M2,14 h78 l10,20 l-10,20 h-78 l10,-20 z" fill="#F4F6F5" stroke="#D5DDD9"/><text x="47" y="32" font-size="9" font-weight="700" text-anchor="middle" fill="#151F1A">[Step]</text><text x="47" y="45" font-size="7.5" text-anchor="middle" fill="#5A6560">[when]</text></g>
+  <g><path d="M89,14 h78 l10,20 l-10,20 h-78 l10,-20 z" fill="#F4F6F5" stroke="#D5DDD9"/><text x="134" y="32" font-size="9" font-weight="700" text-anchor="middle" fill="#151F1A">[Step]</text><text x="134" y="45" font-size="7.5" text-anchor="middle" fill="#5A6560">[when]</text></g>
+  <g><path d="M176,14 h78 l10,20 l-10,20 h-78 l10,-20 z" fill="#E6F7F3" stroke="#2BA890"/><text x="221" y="32" font-size="9" font-weight="700" text-anchor="middle" fill="#151F1A">[Days 1 to 2]</text><text x="221" y="45" font-size="7.5" text-anchor="middle" fill="#5A6560">[what]</text></g>
+  <g><path d="M263,14 h78 l10,20 l-10,20 h-78 l10,-20 z" fill="#E6F7F3" stroke="#2BA890"/><text x="308" y="32" font-size="9" font-weight="700" text-anchor="middle" fill="#151F1A">[Days 3 to 5]</text><text x="308" y="45" font-size="7.5" text-anchor="middle" fill="#5A6560">[what]</text></g>
+  <g><path d="M350,14 h78 l10,20 l-10,20 h-78 l10,-20 z" fill="#0E1612"/><text x="395" y="32" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">[Finish]</text><text x="395" y="45" font-size="7.5" text-anchor="middle" fill="#DCE6E1">[target date]</text></g>
+</svg>
+</figure>
+<table>
+  <tr><th style="width:18%">When</th><th>What happens</th></tr>
+  <tr><td>[Now]</td><td>[What happens, who does it]</td></tr>
+</table>
+
+<h2>12. The checklist</h2>
+<p><b>Final goal:</b> [same sentence as section 2].</p>
+<table>
+  <tr><th style="width:36%">Achievable</th><th style="width:14%">Owner</th><th>Evidence of done</th><th style="width:14%">Due</th><th style="width:10%">Status</th></tr>
+  <tr><td colspan="5"><b>Phase 1: [name]</b></td></tr>
+  <tr><td>NDA signed</td><td>CLIENT [name]</td><td>[signed NDA, date]</td><td>[date]</td><td class="st-done">Done</td></tr>
+  <tr><td>[Achievable]</td><td>[owner]</td><td>[what proves it]</td><td>[date or trigger]</td><td class="st-open">Open</td></tr>
+  <tr><td>[Achievable]</td><td>[owner]</td><td>[what proves it]</td><td>[date or trigger]</td><td class="st-blocked">Blocked: [one blocker]</td></tr>
+</table>
+<p class="small">Items starting CLIENT are theirs to do: we chase them. Live copy on the workboard note and the task tracker card. The client's working session updates it the day anything moves, and the coordinator checks it every day.</p>
+
+<h2>13. Rules for calls and email</h2>
+<div class="box warn">
+<ul>
+  <li>[What is recorded and on the record.]</li>
+  <li>[The account lead] sends every email on this account. Agents only draft.</li>
+  <li>Never mention [figures, other clients' names, team size, wrong country].</li>
+  <li>No real data goes into any AI tool until [Client] signs the written data approval.</li>
+  <li>Read-only, always. [What we never touch.]</li>
+</ul>
+</div>
+
+<h2 class="page">Part 2. The learning model</h2>
+<p>[Number] lessons, each building on the one before. Read them in order. Each lesson ends with what to listen for on the calls, because that is where you will use it.</p>
+
+<div class="lesson-head"><span class="lesson-num">1</span><span class="lesson-title">[Lesson title as a plain question or claim]</span></div>
+<p class="able">After this lesson you can [one concrete thing the reader can now do].</p>
+<p>[Plain explanation from the basics. Define each term the first time it appears.]</p>
+<figure>
+  <!-- One diagram per lesson. Reuse the box and arrow pattern above, or a small bar chart with direct labels and a table beside it. -->
+  <figcaption>[What the diagram shows.]</figcaption>
+</figure>
+<p><span class="tag">SYNTHETIC</span> [Worked example with made-up numbers. State every timing assumption: which day each payment happens and what "today's money" means. Recompute it with a script before it goes in.]</p>
+<div class="listen"><b>Listen for:</b> [the two or three things to listen for on calls].</div>
+
+<h2 class="page">Words you will hear</h2>
+<table>
+  <tr><th style="width:24%">Word</th><th>Plain meaning</th></tr>
+  <tr><td>[Term]</td><td>[Plain meaning in one line]</td></tr>
+</table>
+
+<h2 class="page">Check yourself</h2>
+<p>Answer these before turning the page.</p>
+<ol class="q">
+  <li>[Question 1 of 12]</li>
+</ol>
+
+<h2 class="page">Answers</h2>
+<ol class="q">
+  <li>[Answer 1]</li>
+</ol>
+
+<h2>Where to read more</h2>
+<ul>
+  <li>Task tracker card [id]: the running log of every step.</li>
+  <li>[Folder]: [what is there]. Ask [the account lead] for any of them.</li>
+</ul>
+<p class="small">Sources: [the files, emails and calls used, with dates]. [Outside facts] checked on [date] ([sources]).</p>
+
+</body>
+</html>

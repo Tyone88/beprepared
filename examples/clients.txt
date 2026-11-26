@@ -1,0 +1,8 @@
+# Clients with work under way, one per line. The coordinator keeps this list.
+# scripts/checklist_check.py reads it every working day.
+# Add a client when its NDA is signed and work is about to begin.
+# When the client work ends, comment its line out with # and keep it for the record.
+# Format: notes folder name | working session (the Claude Code chat or agent doing this client's work)
+Acme Logistics | acme-chat
+Bramble Bakery | bramble-chat
+Corvid Dental | corvid-chat
